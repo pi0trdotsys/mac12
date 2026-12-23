@@ -1,0 +1,2 @@
+@binding-set mac12-terminal { bind "<Shift>Insert" { "paste-clipboard" () }; }
+vte-terminal { -gtk-key-bindings: mac12-terminal; }

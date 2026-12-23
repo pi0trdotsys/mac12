@@ -69,6 +69,9 @@ bash theme/macos9.sh install           # motyw, ramki, ikony
 bash theme/scale.sh big                # interfejs 2x
 bash theme/extras.sh install           # czcionka, kursor, dźwięki, tapeta, Kawa
 bash theme/dashboard.sh install        # motyw xfdashboard (przegląd okien)
+bash theme/panel.sh slim               # lżejszy pasek, zegar w jednym wierszu
+bash keyboard/mac-keys.sh install      # Cmd+C/V/X/Z/A/S/F/T/W/Q, Cmd+spacja, Cmd+strzałki; bez programu w tle
+bash apps/wieczor.sh install           # cieplejszy ekran wieczorem (wymaga redshift)
 bash system/autostart.sh trim           # bez powiadomień o aktualizacjach i awariach na tym koncie
 sudo bash system/services.sh trim      # wyłącza zbędne usługi, cofa restore
 bash touchpad/setup.sh                 # gesty (wymaga pakietu touchegg)

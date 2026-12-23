@@ -1,0 +1,44 @@
+// Jak FOUR_LEVEL_(SEMI)ALPHABETIC, plus poziom 5 dla Cmd (Mod4), a w MAC12_REDO takze dla Cmd+Shift.
+default partial xkb_types "mac12" {
+    virtual_modifiers LevelThree;
+    type "MAC12" {
+        modifiers = Shift+Lock+LevelThree+Mod4;
+        map[Shift] = Level2;
+        map[Lock] = Level2;
+        map[LevelThree] = Level3;
+        map[Shift+LevelThree] = Level4;
+        map[Lock+LevelThree] = Level4;
+        map[Lock+Shift+LevelThree] = Level3;
+        map[Mod4] = Level5;
+        map[Mod4+Lock] = Level5;
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Shift";
+        level_name[Level3] = "AltGr";
+        level_name[Level4] = "Shift AltGr";
+        level_name[Level5] = "Cmd";
+    };
+    type "MAC12_REDO" {
+        modifiers = Shift+Lock+LevelThree+Mod4;
+        map[Shift] = Level2;
+        map[Lock] = Level2;
+        map[LevelThree] = Level3;
+        map[Shift+LevelThree] = Level4;
+        map[Lock+LevelThree] = Level4;
+        map[Lock+Shift+LevelThree] = Level3;
+        map[Mod4] = Level5;
+        map[Mod4+Lock] = Level5;
+        map[Mod4+Shift] = Level5;
+        preserve[Mod4+Shift] = Shift;
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Shift";
+        level_name[Level3] = "AltGr";
+        level_name[Level4] = "Shift AltGr";
+        level_name[Level5] = "Cmd";
+    };
+    type "MAC12_ARROW" {
+        modifiers = Mod4;
+        map[Mod4] = Level2;
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Cmd";
+    };
+};
