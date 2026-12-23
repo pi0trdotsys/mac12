@@ -6,7 +6,8 @@ After=NetworkManager.service
 ConditionPathExists=!/sys/module/mac12_btfix
 
 [Service]
-Type=oneshot
+# exec, nie oneshot: czekanie na Wi-Fi nie wstrzymuje wtedy konca startu systemu
+Type=exec
 RemainAfterExit=yes
 ExecStart=/bin/sh -c 'i=0; while [ $$i -lt 60 ]; do grep -qsx up /sys/class/net/wl*/operstate && break; i=$$((i+1)); sleep 1; done; sleep 5; exec /usr/sbin/modprobe mac12_btfix'
 

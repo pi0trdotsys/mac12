@@ -69,6 +69,8 @@ bash theme/macos9.sh install           # motyw, ramki, ikony
 bash theme/scale.sh big                # interfejs 2x
 bash theme/extras.sh install           # czcionka, kursor, dźwięki, tapeta, Kawa
 bash theme/dashboard.sh install        # motyw xfdashboard (przegląd okien)
+bash system/autostart.sh trim           # bez powiadomień o aktualizacjach i awariach na tym koncie
+sudo bash system/services.sh trim      # wyłącza zbędne usługi, cofa restore
 bash touchpad/setup.sh                 # gesty (wymaga pakietu touchegg)
 ```
 

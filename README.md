@@ -69,6 +69,8 @@ bash theme/macos9.sh install           # theme, frames, icons
 bash theme/scale.sh big                # interface at 2x
 bash theme/extras.sh install           # font, cursor, sounds, wallpaper, Kawa
 bash theme/dashboard.sh install        # xfdashboard theme (window overview)
+bash system/autostart.sh trim           # no update and crash pop-ups for this account
+sudo bash system/services.sh trim      # unneeded services off, undo with restore
 bash touchpad/setup.sh                 # gestures (needs the touchegg package)
 ```
 
@@ -106,6 +108,7 @@ mac12/
 ├─ drivers/ bluetooth/ camera/ DKMS installer, kernel module, trial scripts
 ├─ audio/ wifi/ touchpad/      sound fixes, Wi-Fi tools, gestures
 ├─ theme/                      installers and generators (icons, cursor, sounds, wallpaper, font)
+├─ system/                     background services and autostart
 ├─ apps/ mpv/ firefox/ zsh/    Kawa, app list, configs
 ├─ tests/                      pytest, system commands are faked
 └─ docs/                       hardware notes, banner, screenshots
