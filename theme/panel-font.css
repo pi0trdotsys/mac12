@@ -1,0 +1,3 @@
+/* 14.583px = siatka pikseli czcionki przy skali 2x */
+.xfce4-panel, .xfce4-panel label, .xfce4-panel button { font-family: "Mac12 System"; font-size: 14.583px; }
+.xfce4-panel image { color: #000000; -gtk-icon-shadow: none; }

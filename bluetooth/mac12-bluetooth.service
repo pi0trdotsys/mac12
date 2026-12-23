@@ -1,0 +1,14 @@
+# Laduje naprawe Bluetooth dopiero, gdy Wi-Fi dziala (ta sama kosc BCM4350).
+# Czeka do 60 s na polaczenie; bez sieci laduje modul i tak, ale juz po starcie karty Wi-Fi.
+[Unit]
+Description=Bluetooth MacBook8,1 (po Wi-Fi)
+After=NetworkManager.service
+ConditionPathExists=!/sys/module/mac12_btfix
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'i=0; while [ $$i -lt 60 ]; do grep -qsx up /sys/class/net/wl*/operstate && break; i=$$((i+1)); sleep 1; done; sleep 5; exec /usr/sbin/modprobe mac12_btfix'
+
+[Install]
+WantedBy=multi-user.target

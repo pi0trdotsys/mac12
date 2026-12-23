@@ -1,0 +1,41 @@
+#!/usr/bin/python3 -I
+"""Kawa: ikona na pasku, ktora nie pozwala ekranowi zgasnac ani komputerowi zasnac z bezczynnosci.
+Lewy klik: wlacz/wylacz. Prawy klik: czas. Uzywa trybu prezentacji xfce4-power-manager; klapa usypia nadal."""
+import fcntl, os, signal, subprocess, sys, time
+import gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import GLib, Gtk
+lock = open(os.path.join(os.environ.get('XDG_RUNTIME_DIR', '/tmp'), 'mac12-kawa.lock'), 'w')
+try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError: sys.exit('Kawa juz dziala')
+PROP = ['xfconf-query', '-c', 'xfce4-power-manager', '-p', '/xfce4-power-manager/presentation-mode']
+class Kawa:
+    def __init__(self):
+        self.on, self.end = False, None
+        self.icon = Gtk.StatusIcon(); self.icon.set_title('Kawa')
+        self.icon.connect('activate', lambda _: self.set(not self.on)); self.icon.connect('popup-menu', self.menu)
+        self.set(False); GLib.timeout_add_seconds(15, self.tick)
+        for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): GLib.unix_signal_add(GLib.PRIORITY_HIGH, s, self.quit)
+    def set(self, on, minutes=None):
+        self.on, self.end = on, time.time() + 60 * minutes if on and minutes else None
+        subprocess.run(PROP + ['-n', '-t', 'bool', '-s', 'true' if on else 'false'], check=False)
+        self.icon.set_from_icon_name('mac12-kawa-on' if on else 'mac12-kawa-off'); self.tip()
+    def tip(self):
+        t = 'Kawa: wyłączona' if not self.on else 'Kawa: ekran nie zgaśnie'
+        if self.end: t += ' jeszcze przez %d min' % max(1, round((self.end - time.time()) / 60))
+        self.icon.set_tooltip_text(t)
+    def tick(self):
+        if self.end and time.time() >= self.end: self.set(False)
+        else: self.tip()
+        return True
+    def menu(self, icon, button, when):
+        self.m = Gtk.Menu()
+        for label, act in (('Bez limitu', lambda: self.set(True)), ('30 minut', lambda: self.set(True, 30)), ('1 godzina', lambda: self.set(True, 60)),
+                           ('2 godziny', lambda: self.set(True, 120)), ('5 godzin', lambda: self.set(True, 300)), (None, None),
+                           ('Wyłącz', lambda: self.set(False)), ('Zakończ program', self.quit)):
+            i = Gtk.MenuItem(label=label) if label else Gtk.SeparatorMenuItem()
+            if act: i.connect('activate', lambda _, a=act: a())
+            self.m.append(i)
+        self.m.show_all(); self.m.popup(None, None, Gtk.StatusIcon.position_menu, icon, button, when)
+    def quit(self, *_): self.set(False); Gtk.main_quit(); return False
+Kawa(); Gtk.main()

@@ -1,0 +1,34 @@
+--- a/mb81-jack-switch.sh
++++ b/mb81-jack-switch.sh
+@@ -1,0 +2 @@
++# MAC12: poprawiona kopia /usr/local/bin/mb81-jack-switch (thomas-shirley/macbook8.1-speaker-driver, fe54ad1).
+@@ -31,0 +33 @@
++RAW_SINK="${MB81_RAW_SINK:-MacBook_Speaker_Raw}"
+@@ -58,0 +61,5 @@
++configured_sink() {
++    pw-metadata -n default 0 default.configured.audio.sink 2>/dev/null \
++        | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | tail -1
++}
++
+@@ -74,3 +81,4 @@
+-        # Wait for the raw speaker node to be recreated before pinning default.
+-        for _ in $(seq 1 24); do
+-            node_exists "$SPK_SINK" && break
++        # MAC12: czekaj na wezel tworzony przez WirePlumber (RAW), nie na korektor,
++        # ktory nalezy do PipeWire i istnieje caly czas.
++        for _ in $(seq 1 40); do
++            node_exists "$RAW_SINK" && break
+@@ -79 +87,12 @@
+-        set_default "$SPK_SINK"
++        # MAC12: WirePlumber po starcie przywraca zapamietane wyjscie (sluchawki),
++        # wiec ponawiaj wybor, az utrzyma sie przez 4 kolejne sprawdzenia.
++        local ok=0
++        for _ in $(seq 1 20); do
++            if [[ "$(configured_sink)" == "$SPK_SINK" ]]; then
++                ok=$((ok + 1)); [[ $ok -ge 4 ]] && break
++            else
++                ok=0; set_default "$SPK_SINK"
++            fi
++            sleep 0.5
++        done
++        [[ $ok -ge 4 ]] && log "speaker default confirmed" || log "WARNING: speaker default did not stick"

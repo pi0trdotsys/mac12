@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kawa
+Comment=Nie pozwala ekranowi zgasnąć
+Exec=@HOME@/.local/bin/mac12-kawa
+Icon=mac12-kawa-on
+Terminal=false
+Categories=Utility;

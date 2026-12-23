@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kamera
+Comment=Podgląd z kamery FaceTime HD bez opóźnienia
+Exec=mpv --title=Kamera --cache=no --demuxer-readahead-secs=0 --untimed --video-latency-hacks=yes --vo=gpu --gpu-api=opengl av://v4l2:/dev/video0
+Icon=camera-web
+Terminal=false
+Categories=AudioVideo;Video;

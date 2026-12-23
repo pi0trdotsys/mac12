@@ -1,0 +1,13 @@
+name: Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    uses: pi0trdotsys/ci-workflows/.github/workflows/links.yml@c33d273ddcd5d70a9ec3d5c7bcccdd788810883b # v1.1.0

@@ -1,0 +1,7 @@
+# Python w repo: generatory motywu, testy i Kawa (apps/mac12-kawa).
+line-length = 110
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "EXE"]
+
+ignore = ["E731", "E741"]

@@ -1,0 +1,2 @@
+# cp -r: tylko GNU coreutils (Fedora)
+disable=SC2336

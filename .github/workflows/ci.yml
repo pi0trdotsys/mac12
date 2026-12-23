@@ -1,0 +1,79 @@
+# Kontrola przy każdej zmianie (serwer GitHuba, bez MacBooka): shellcheck, ruff, konfiguracje, testy oraz kompilacja
+# sterowników kamery i Bluetooth na najnowszym jądrze Fedory (także co tydzień). Sprzętu CI nie sprawdzi: to test ręczny.
+name: Kontrola
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # co tydzien: czy sterowniki buduja sie na najnowszym jadrze Fedory
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: ruff check
+        run: ruff check .
+      - name: ruff format
+        run: ruff format --check .
+  testy:
+    runs-on: ubuntu-latest
+    # Obraz przypięty do skrótu (Dependabot nie aktualizuje obrazów w workflowach; odświeżaj ręcznie).
+    container: fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+    timeout-minutes: 15
+    steps:
+      - name: Narzedzia
+        run: dnf -y install --setopt=install_weak_deps=False git ImageMagick ShellCheck zsh systemd desktop-file-utils python3-pytest python3-fonttools diffutils findutils gawk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: ShellCheck
+        run: git grep -lE '^#!/bin/bash' -- ':!tests' | xargs shellcheck -S warning
+      - name: Konfiguracje
+        run: |
+          zsh -n zsh/zshrc
+          sed 's|@HOME@|/root|' apps/mac12-kawa.desktop > /tmp/kawa.desktop
+          desktop-file-validate /tmp/kawa.desktop camera/kamera.desktop
+          systemd-analyze verify bluetooth/mac12-bluetooth.service
+          python3 -m py_compile theme/*.py theme/font/build.py
+      - name: Testy
+        run: python3 -m pytest -q -ra tests
+  sterowniki:
+    runs-on: ubuntu-latest
+    # Obraz przypięty do skrótu (Dependabot nie aktualizuje obrazów w workflowach; odświeżaj ręcznie).
+    container: fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+    timeout-minutes: 25
+    steps:
+      - name: Narzedzia i naglowki najnowszego jadra
+        run: |
+          dnf -y install --refresh --setopt=install_weak_deps=False git gcc make kernel-devel elfutils-libelf-devel
+          echo "KDIR=$(ls -d /usr/src/kernels/* | sort -V | tail -1)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bluetooth (mac12_btfix)
+        run: make -C "$KDIR" M="$PWD/bluetooth" W=1 modules && modinfo bluetooth/mac12_btfix.ko
+      - name: Kamera (facetimehd, przypieta wersja)
+        run: |
+          rev=$(sed -n 's/^CAM=.*CAM_REV=\([0-9a-f]\{40\}\).*/\1/p' drivers/install.sh)
+          test -n "$rev"
+          git clone -q https://github.com/patjak/facetimehd.git /tmp/cam
+          git -C /tmp/cam checkout -q "$rev"
+          make -j"$(nproc)" -C "$KDIR" M=/tmp/cam modules && modinfo /tmp/cam/facetimehd.ko

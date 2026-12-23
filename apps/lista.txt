@@ -1,0 +1,18 @@
+# Nieoczywiste programy open source (wszystkie z repo Fedory). Instalacja: bash apps/install.sh
+falkon         przegladarka na silniku Chromium (Qt), zamiast Firefoksa
+dillo          miniaturowa przegladarka do prostych stron, klimat lat 90.
+lagrange       przegladarka Gemini i Gophera: internet bez reklam i skryptow
+Zim            notatnik-wiki, notatki jako zwykle pliki tekstowe
+focuswriter    pisanie na pelnym ekranie bez rozpraszaczy
+strawberry     muzyka z dysku, porzadkowanie kolekcji
+foliate        czytnik e-bookow
+liferea        czytnik RSS
+qalculate-gtk  kalkulator rozumiejacy jednostki, waluty i rownania
+mtpaint        pixel art i ikony
+pdfarranger    laczenie, dzielenie i obracanie PDF
+xournalpp      notatki odreczne i dopiski na PDF
+syncthing      synchronizacja plikow miedzy urzadzeniami bez chmury
+visidata       arkusze i CSV w terminalu
+nnn            blyskawiczny menedzer plikow w terminalu
+gdu            co zajmuje miejsce na dysku
+zoxide         cd, ktore pamieta katalogi
