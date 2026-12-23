@@ -63,8 +63,8 @@ jobs:
     steps:
       - name: Narzedzia i naglowki najnowszego jadra
         run: |
-          dnf -y install --refresh --setopt=install_weak_deps=False git gcc make kernel-devel elfutils-libelf-devel
-          echo "KDIR=$(ls -d /usr/src/kernels/* | sort -V | tail -1)" >> "$GITHUB_ENV"
+          dnf -y install --refresh --setopt=install_weak_deps=False git gcc make kernel-devel elfutils-libelf-devel kmod
+          echo "KDIR=$(find /usr/src/kernels -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
