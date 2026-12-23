@@ -67,7 +67,7 @@ bash drivers/install.sh test           # trial build, changes nothing
 sudo bash drivers/install.sh install   # camera and Bluetooth through DKMS
 bash theme/macos9.sh install           # theme, frames, icons
 bash theme/scale.sh big                # interface at 2x
-bash theme/extras.sh install           # font, cursor, sounds, wallpaper, Kawa
+bash theme/extras.sh install           # font, app icons, cursor, sounds, wallpaper, Kawa
 bash theme/dashboard.sh install        # xfdashboard theme (window overview)
 bash theme/panel.sh slim               # lighter panel, one-line clock
 bash keyboard/mac-keys.sh install      # Cmd+C/V/X/Z/A/S/F/T/W/Q, Cmd+Space, Cmd+arrows; no daemon

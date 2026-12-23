@@ -38,6 +38,7 @@ install)
     rm -rf "$SHARE/sounds/Mac12" ~/.icons/Mac12-Classic
     cp -r "$tmp/sounds/Mac12" "$SHARE/sounds/"; cp -r "$tmp/cursors/Mac12-Classic" ~/.icons/
     python3 -I "$HERE/icons.py" ~/.icons/NineIcons
+    python3 -I "$HERE/app-icons.py" ~/.icons/NineIcons
     install -Dm755 "$HERE/../apps/mac12-kawa" ~/.local/bin/mac12-kawa
     sed "s|@HOME@|$HOME|" "$HERE/../apps/mac12-kawa.desktop" >"$tmp/mac12-kawa.desktop"
     install -Dm644 "$tmp/mac12-kawa.desktop" "$SHARE/applications/mac12-kawa.desktop"

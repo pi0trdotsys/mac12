@@ -1,3 +1,4 @@
+import re
 import shutil
 import struct
 import wave
@@ -24,6 +25,17 @@ def test_icons(py, tmp_path):
     for p in d.iterdir():
         for e in ET.parse(p).getroot():
             assert 0 <= int(e.get("x")) < 16 and 0 <= int(e.get("y")) < 16, p.name
+
+
+def test_app_icons(py, tmp_path):
+    r = py("theme/app-icons.py", tmp_path)  # bez zestawu NineIcons: tylko rysunki wlasne
+    assert r.returncode == 0, r.stderr
+    d = tmp_path / "apps/symbolic"
+    assert {"falkon", "org.xfce.terminal", "strawberry", "keepassxc"} <= {p.stem for p in d.iterdir()}
+    for p in d.iterdir():
+        for e in ET.parse(p).getroot():
+            x, y, w = map(int, re.match(r"M(\d+) (\d+)h(\d+)", e.get("d")).groups())
+            assert 0 <= y < 32 and 0 < w and x + w <= 32, p.name
 
 
 @pytest.mark.skipif(not shutil.which("magick"), reason="brak ImageMagick 7")
