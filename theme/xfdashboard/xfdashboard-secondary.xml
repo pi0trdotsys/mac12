@@ -1,0 +1,85 @@
+<interface>
+	<object class="XfdashboardStageInterface" id="secondary">
+		<child>
+			<object class="XfdashboardActor">
+				<property name="x-expand">true</property>
+				<property name="y-expand">true</property>
+				<property name="x">8</property>
+				<property name="y">8</property>
+				<constraint>
+					<object class="ClutterBindConstraint">
+						<property name="coordinate">width</property>
+						<property name="offset">-16</property>
+						<property name="source" ref="secondary"></property>
+					</object>
+				</constraint>
+				<constraint>
+					<object class="ClutterBindConstraint">
+						<property name="coordinate">height</property>
+						<property name="offset">-16</property>
+						<property name="source" ref="secondary"></property>
+					</object>
+				</constraint>
+				<layout>
+					<object class="XfdashboardBoxLayout">
+						<property name="orientation">horizontal</property>
+						<property name="spacing">8</property>
+						<property name="homogeneous">false</property>
+					</object>
+				</layout>
+				<child>
+					<object class="XfdashboardWindowsView" id="windows-view">
+						<property name="view-id">windows</property>
+						<property name="x-expand">true</property>
+						<property name="y-expand">true</property>
+					</object>
+				</child>
+				<child>
+					<object class="XfdashboardActor" id="workspaces-box">
+						<property name="y-expand">true</property>
+						<layout>
+							<object class="ClutterBinLayout">
+								<property name="x-align">fill</property>
+								<property name="y-align">fill</property>
+							</object>
+						</layout>
+						<child>
+							<object class="XfdashboardBackground" id="workspaces-frame">
+							</object>
+						</child>
+						<child>
+							<object class="XfdashboardBackground" id="workspaces-light">
+								<property name="margin-top">1</property>
+								<property name="margin-left">1</property>
+								<property name="margin-bottom">1</property>
+								<property name="margin-right">1</property>
+							</object>
+						</child>
+						<child>
+							<object class="XfdashboardBackground" id="workspaces-edge">
+								<property name="margin-top">1</property>
+								<property name="margin-left">1</property>
+								<property name="margin-bottom">1</property>
+								<property name="margin-right">1</property>
+							</object>
+						</child>
+						<child>
+							<object class="XfdashboardWorkspaceSelector">
+								<property name="can-focus">true</property>
+								<property name="margin-top">4</property>
+								<property name="margin-left">4</property>
+								<property name="margin-bottom">4</property>
+								<property name="margin-right">4</property>
+								<property name="show-current-monitor-only">true</property>
+							</object>
+						</child>
+					</object>
+				</child>
+			</object>
+		</child>
+	</object>
+
+	<focusables>
+		<focus ref="windows-view" />
+	</focusables>
+</interface>

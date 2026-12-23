@@ -1,0 +1,14 @@
+<effects>
+	<object id="running" class="XfdashboardEmblemEffect">
+		<property name="icon-name">running.svg</property>
+		<property name="icon-size">12</property>
+		<property name="padding">2</property>
+		<property name="anchor-point">south-east</property>
+		<property name="x-align">1.0</property>
+		<property name="y-align">1.0</property>
+	</object>
+	<object id="urgent" class="XfdashboardEmblemEffect">
+		<property name="icon-name">dialog-warning</property>
+		<property name="icon-size">32</property>
+	</object>
+</effects>

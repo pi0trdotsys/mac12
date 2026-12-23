@@ -1,0 +1,179 @@
+/* Mac12 Platinum dla xfdashboard: szare palety z faza, biale pola, fioletowe zaznaczenie.
+   Wymiary w jednostkach interfejsu: przy skali 2x linia 1.0 = 2 px. */
+@constants
+{
+	platinum: #ddddddff;
+	light: #ffffffff;
+	edge: #999999ff;
+	ink: #000000ff;
+	accent: #333399ff;
+	select: #ccccffff;
+	missing: @try_icons("image-missing", "gtk-missing-image");
+}
+
+/* Pulpit */
+XfdashboardStageInterface { background-image-type: none; background-color: #63639cff; }
+XfdashboardImageContent { missing-icon-name: "image-missing"; }
+XfdashboardWindowContent { include-window-frame: true; }
+
+/* Palety: czarna ramka, jasna faza u gory i z lewej, ciemna u dolu i z prawej */
+#toolbar-frame, #quicklaunch-frame, #workspaces-frame
+{
+	background-type: fill outline;
+	background-fill-color: @platinum;
+	outline-color: @ink;
+	outline-width: 1.0;
+}
+#toolbar-light, #quicklaunch-light, #workspaces-light
+{
+	background-type: outline;
+	outline-color: @light;
+	outline-width: 1.0;
+	outline-borders: top left;
+}
+#toolbar-edge, #quicklaunch-edge, #workspaces-edge
+{
+	background-type: outline;
+	outline-color: @edge;
+	outline-width: 1.0;
+	outline-borders: bottom right;
+}
+
+/* Podstawy */
+XfdashboardButton { icon-size: 16; text-justify: left; color: @light; font: "Sans 10"; }
+XfdashboardTextBox { padding: 4.0; spacing: 4.0; text-color: @ink; hint-text-color: #777777ff; text-font: "Sans 10"; hint-text-font: "Sans 10"; selection-background-color: @select; selection-text-color: @ink; }
+XfdashboardTextBox .primary-icon, XfdashboardTextBox .secondary-icon { padding: 0.0; button-style: icon; icon-sync-size: false; icon-size: 16; }
+XfdashboardScrollbar { spacing: 2.0; page-size-factor: 0.5; slider-width: 8.0; slider-radius: 0.0; slider-color: #9999ffff; }
+XfdashboardScrollbar:hover, XfdashboardScrollbar:pressed { slider-color: @accent; }
+
+/* Gorna paleta: widoki i szukanie */
+#view-selector { spacing: 2.0; }
+#view-selector XfdashboardToggleButton
+{
+	padding: 4.0;
+	icon-size: 16;
+	button-style: icon;
+	sync-icon-size: false;
+	background-type: fill outline;
+	background-fill-color: #eeeeeeff;
+	outline-color: @ink;
+	outline-width: 1.0;
+}
+#view-selector XfdashboardToggleButton:hover { background-fill-color: @light; }
+#view-selector XfdashboardToggleButton:toggled { background-fill-color: #aaaaaaff; }
+#searchbox
+{
+	background-type: fill outline;
+	background-fill-color: @light;
+	outline-color: @ink;
+	outline-width: 1.0;
+	primary-icon-name: @try_icons("edit-find", @missing);
+}
+#searchbox.search-active { secondary-icon-name: @try_icons("edit-clear", @missing); }
+#searchbox.focus { outline-color: @accent; outline-width: 2.0; }
+
+/* Lewa paleta: programy */
+XfdashboardQuicklaunch { normal-icon-size: 48.0; spacing: 4.0; }
+#quicklaunch XfdashboardButton { icon-size: 48; padding: 4.0; background-type: none; }
+#quicklaunch XfdashboardButton:hover { background-type: fill; background-fill-color: @light; }
+#quicklaunch XfdashboardApplicationButton.running { effects: running; }
+#quicklaunch:drop-target { background-type: fill outline; background-fill-color: @select; }
+XfdashboardQuicklaunch #applications-button { button-style: icon; icon-name: @try_icons("applications-other", "go-home", @missing); }
+XfdashboardQuicklaunch #applications-button.search-active { icon-name: @try_icons("edit-find", @missing); }
+XfdashboardQuicklaunch #applications-button:toggled { background-type: fill; background-fill-color: #bbbbbbff; }
+XfdashboardQuicklaunch #trash-button { button-style: icon; icon-name: @try_icons("user-trash", @missing); }
+XfdashboardQuicklaunch #trash-button:drop-target { background-type: fill; background-fill-color: @accent; }
+#quicklaunch.focus XfdashboardButton:selected { background-type: fill outline; background-fill-color: @select; outline-color: @accent; outline-width: 1.0; }
+.drag-source-XfdashboardQuicklaunch:drag-handle,
+.drag-source-XfdashboardSearchView:drag-handle,
+.drag-source-XfdashboardApplicationsView:drag-handle { icon-size: 48; button-style: icon; sync-icon-size: false; }
+
+/* Okna */
+XfdashboardWindowsView { spacing: 16.0; prevent-upscaling: true; view-icon: windows.svg; filter-monitor-windows: true; }
+XfdashboardLiveWindow { title-padding: 4.0; close-padding: 4.0; }
+XfdashboardLiveWindow .title, .drag-actor-XfdashboardLiveWindow:drag-handle
+{
+	button-style: both;
+	color: @ink;
+	padding: 4.0;
+	font: "Mac12 System 10";
+	background-type: fill outline;
+	background-fill-color: @light;
+	outline-color: @ink;
+	outline-width: 1.0;
+}
+XfdashboardLiveWindow .close-button
+{
+	icon-name: close.svg;
+	icon-size: 16;
+	padding: 2.0;
+	button-style: icon;
+	background-type: none;
+}
+XfdashboardLiveWindow .window-number
+{
+	button-style: text;
+	text-justify: center;
+	color: @ink;
+	padding: 4.0;
+	font: "Mac12 System 10";
+	background-type: fill outline;
+	background-fill-color: @platinum;
+	outline-color: @ink;
+	outline-width: 1.0;
+}
+XfdashboardWindowsView XfdashboardLiveWindow:selected { background-type: outline; outline-color: @select; outline-width: 3.0; }
+XfdashboardLiveWindow:selected XfdashboardButton.title { background-fill-color: @accent; color: @light; }
+XfdashboardLiveWindow.window-state-urgent { effects: urgent; }
+
+/* Prawa paleta: przestrzenie robocze */
+XfdashboardWorkspaceSelector { spacing: 6.0; orientation: vertical; using-fraction: true; max-fraction: 0.13; }
+XfdashboardLiveWorkspace { background-type: outline; background-image-type: desktop; outline-color: @ink; outline-width: 1.0; show-workspace-name: false; workspace-name-padding: 2.0; }
+XfdashboardLiveWorkspace:active { outline-color: @accent; outline-width: 3.0; }
+XfdashboardLiveWorkspace .title { color: @ink; button-style: text; background-type: fill; background-fill-color: @light; }
+
+/* Programy i wyniki szukania: kafle jak w Launcherze */
+#viewpad { spacing: 4.0; horizontal-scrollbar-policy: automatic; vertical-scrollbar-policy: automatic; }
+XfdashboardView.view-list-mode { view-mode: list; }
+XfdashboardView.view-icon-mode { view-mode: icon; }
+XfdashboardApplicationsView { view-mode: icon; spacing: 0.0; parent-menu-icon: "go-up"; }
+XfdashboardApplicationButton { format-title-only: "%s"; format-title-description: "<b>%s</b>\n%s"; }
+XfdashboardApplicationsView, XfdashboardApplicationsView XfdashboardApplicationButton { format-title-only: "%s"; format-title-description: "<b>%s</b>\n%s"; }
+XfdashboardApplicationButton.view-mode-icon { show-description: false; }
+XfdashboardApplicationButton.view-mode-list { show-description: true; }
+XfdashboardApplicationsView XfdashboardButton, XfdashboardSearchView XfdashboardSearchResultContainer XfdashboardButton.result-item
+{
+	button-style: both;
+	color: @ink;
+	icon-size: 48;
+	padding: 6.0;
+	single-line: false;
+	sync-icon-size: false;
+	background-type: fill outline;
+	background-fill-color: @platinum;
+	outline-color: @ink;
+	outline-width: 1.0;
+}
+/* odstep przez marginesy: przy spacing ostatni rzad jest uciety o jego wartosc */
+XfdashboardApplicationsView XfdashboardButton { margin-top: 4.0; margin-bottom: 4.0; margin-left: 4.0; margin-right: 4.0; }
+XfdashboardApplicationsView XfdashboardButton.view-mode-icon,
+XfdashboardSearchView XfdashboardSearchResultContainer XfdashboardButton.result-item.view-mode-icon { icon-orientation: top; text-justify: center; }
+XfdashboardApplicationsView XfdashboardButton.view-mode-list,
+XfdashboardSearchView XfdashboardSearchResultContainer XfdashboardButton.result-item.view-mode-list { icon-orientation: left; text-justify: left; }
+XfdashboardApplicationsView XfdashboardButton:hover,
+XfdashboardSearchView XfdashboardSearchResultContainer XfdashboardButton.result-item:hover { background-fill-color: @light; }
+XfdashboardApplicationsView XfdashboardButton:selected,
+XfdashboardSearchView XfdashboardSearchResultContainer XfdashboardButton.result-item:selected { background-fill-color: @select; outline-color: @accent; outline-width: 2.0; }
+XfdashboardSearchView XfdashboardSearchResultContainer { title-format: "<b><big>%s</big></b>"; view-mode: list; spacing: 4.0; padding: 4.0; }
+XfdashboardSearchView XfdashboardSearchResultContainer .title { padding: 4.0; background-type: fill outline; background-fill-color: @platinum; outline-color: @ink; outline-width: 1.0; }
+
+/* Dymki, komunikaty, menu */
+#notification, #tooltip { background-type: fill outline; outline-color: @ink; outline-width: 1.0; text-color: @ink; background-fill-color: @platinum; }
+#tooltip { background-fill-color: #ffffccff; }
+.popup-menu { background-type: fill outline; background-fill-color: @platinum; outline-color: @ink; outline-width: 1.0; padding: 2.0; }
+.popup-menu-title { color: @ink; font: "Mac12 System 10"; background-type: outline; outline-borders: bottom; outline-width: 1.0; outline-color: @edge; }
+.popup-menu-item { color: @ink; padding: 3.0; }
+.popup-menu-item:selected, .popup-menu-item:hover { background-type: fill; background-fill-color: @accent; color: @light; }
+.popup-menu.popup-menu-source-XfdashboardQuicklaunch,
+.popup-menu.popup-menu-source-XfdashboardApplicationsView,
+.popup-menu.popup-menu-source-XfdashboardApplicationsSearchProvider { show-title: true; show-title-icon: true; }

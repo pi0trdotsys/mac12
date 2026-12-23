@@ -68,6 +68,7 @@ sudo bash drivers/install.sh install   # camera and Bluetooth through DKMS
 bash theme/macos9.sh install           # theme, frames, icons
 bash theme/scale.sh big                # interface at 2x
 bash theme/extras.sh install           # font, cursor, sounds, wallpaper, Kawa
+bash theme/dashboard.sh install        # xfdashboard theme (window overview)
 bash touchpad/setup.sh                 # gestures (needs the touchegg package)
 ```
 
@@ -128,7 +129,7 @@ Fedora kernel on every change and once a week. It cannot test the hardware itsel
 
 ## `09` &nbsp;License
 
-MIT, see [`LICENSE`](LICENSE), except: `bluetooth/mac12_btfix.c` is GPL-2.0, and the font *Mac12 System* is
+MIT, see [`LICENSE`](LICENSE), except: `bluetooth/mac12_btfix.c` is GPL-2.0, `theme/xfdashboard/` is GPL-2.0-or-later, and the font *Mac12 System* is
 SIL OFL 1.1, derived from [Sysfont](https://arnesava.github.io/sysfont) by Arne Ekberg.
 The GTK theme, base frames, base icons and external drivers are downloaded from their authors, not stored here.
 

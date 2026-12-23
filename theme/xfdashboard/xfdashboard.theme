@@ -1,0 +1,10 @@
+[Xfdashboard Theme]
+Name=Mac12 Platinum
+Comment=Platinum palettes on a patterned desktop
+Comment[pl]=Platynowe palety na wzorzystym pulpicie
+Style=xfdashboard.css
+Layout=xfdashboard.xml;xfdashboard-secondary.xml
+Effects=effects.xml
+Animations=animations.xml
+Author=mac12
+Version=1.0

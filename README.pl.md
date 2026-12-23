@@ -68,6 +68,7 @@ sudo bash drivers/install.sh install   # kamera i Bluetooth przez DKMS
 bash theme/macos9.sh install           # motyw, ramki, ikony
 bash theme/scale.sh big                # interfejs 2x
 bash theme/extras.sh install           # czcionka, kursor, dźwięki, tapeta, Kawa
+bash theme/dashboard.sh install        # motyw xfdashboard (przegląd okien)
 bash touchpad/setup.sh                 # gesty (wymaga pakietu touchegg)
 ```
 
@@ -117,7 +118,7 @@ przy każdej zmianie i raz w tygodniu. Samego sprzętu nie sprawdzi.
 
 ## `09` &nbsp;Licencja
 
-MIT, zobacz [`LICENSE`](LICENSE), z wyjątkami: `bluetooth/mac12_btfix.c` jest na GPL-2.0, a czcionka *Mac12 System*
+MIT, zobacz [`LICENSE`](LICENSE), z wyjątkami: `bluetooth/mac12_btfix.c` jest na GPL-2.0, `theme/xfdashboard/` na GPL-2.0-or-later, a czcionka *Mac12 System*
 na SIL OFL 1.1, jako pochodna [Sysfont](https://arnesava.github.io/sysfont) Arne Ekberga.
 Motyw GTK, bazowe ramki i ikony oraz zewnętrzne sterowniki są pobierane od autorów, nie ma ich w repo.
 

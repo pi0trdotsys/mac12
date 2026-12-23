@@ -1,0 +1,55 @@
+<animations>
+	<trigger id="startup" sender="XfdashboardStageInterface" signal="created">
+		<timeline delay="0" duration="120" mode="ease-out-quad">
+			<apply>
+				<property name="opacity" from="0" to="255" />
+			</apply>
+		</timeline>
+	</trigger>
+	<trigger id="view-visible" sender="XfdashboardView" signal="show">
+		<timeline delay="0" duration="1" mode="ease-out-quad">
+			<apply>
+				<property name="opacity" from="0" to="0" />
+			</apply>
+		</timeline>
+		<timeline delay="80" duration="120" mode="ease-out-quad">
+			<apply>
+				<property name="opacity" from="0" to="255" />
+			</apply>
+		</timeline>
+	</trigger>
+	<trigger id="view-hidden" sender="XfdashboardView" signal="hide">
+		<timeline delay="0" duration="80" mode="ease-out-quad">
+			<apply>
+				<property name="opacity" to="0" />
+			</apply>
+		</timeline>
+	</trigger>
+	<trigger id="window-moved" sender="XfdashboardLiveWindow" signal="move-resize">
+		<timeline delay="0" duration="180" mode="ease-out-quad">
+			<apply>
+				<property name="x" />
+				<property name="y" />
+				<property name="width" />
+				<property name="height" />
+			</apply>
+		</timeline>
+	</trigger>
+	<trigger id="launcher-moved" sender="XfdashboardQuicklaunch XfdashboardApplicationButton" signal="move-resize">
+		<timeline delay="0" duration="100" mode="ease-out-quad">
+			<apply>
+				<property name="x" />
+				<property name="y" />
+				<property name="width" />
+				<property name="height" />
+			</apply>
+		</timeline>
+	</trigger>
+	<trigger id="window-destroyed" sender="XfdashboardLiveWindowSimple" signal="destroy">
+		<timeline delay="0" duration="120" mode="ease-out-quad">
+			<apply>
+				<property name="opacity" to="0" />
+			</apply>
+		</timeline>
+	</trigger>
+</animations>
